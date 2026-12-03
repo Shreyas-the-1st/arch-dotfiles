@@ -1,0 +1,25 @@
+format = """
+[╭─](bold #4a5d7e)$username[@](bold #6fb1fc)$hostname $directory$git_branch$git_status$python$rust
+[╰─](bold #4a5d7e)$character"""
+
+[username]
+show_always = true
+style_user = "bold #dce8f8"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "bold #8cc8ff"
+format = "[$hostname]($style)"
+
+[directory]
+style = "bold #6fb1fc"
+truncation_length = 3
+
+[git_branch]
+symbol = " "
+style = "bold #a79cf0"
+
+[character]
+success_symbol = "[❯](bold #8cc8ff)"
+error_symbol = "[❯](bold #e06c75)"

@@ -1,0 +1,8 @@
+fork = true
+frame = "full"
+maximized = false
+wayland_app_id = "neovide"
+
+[font]
+normal = ["JetBrainsMono Nerd Font"]
+size = 11.5

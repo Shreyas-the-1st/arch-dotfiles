@@ -1,0 +1,68 @@
+* {
+    font-family: "IBM Plex Sans", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(11, 16, 27, 0.88);
+    color: #eef4fc;
+    border: 1px solid rgba(140, 200, 255, 0.28);
+    border-radius: 10px;
+}
+
+#workspaces,
+#window,
+#clock,
+#network,
+#pulseaudio,
+#battery,
+#tray {
+    padding: 0 10px;
+    margin: 4px 2px;
+}
+
+#workspaces button {
+    color: #7c90b0;
+    padding: 0 8px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button.active {
+    color: #eef4fc;
+    background: rgba(111, 177, 252, 0.22);
+    border: 1px solid rgba(140, 200, 255, 0.45);
+}
+
+#workspaces button:hover {
+    background: rgba(140, 200, 255, 0.12);
+    color: #ffffff;
+}
+
+#window {
+    color: #a8b8d0;
+}
+
+#clock {
+    color: #dce8f8;
+    font-weight: 600;
+}
+
+#network,
+#pulseaudio,
+#battery,
+#tray {
+    color: #b8c9e2;
+}
+
+#battery.warning {
+    color: #f0c674;
+}
+
+#battery.critical {
+    color: #ff7b7b;
+}

@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.secret
+secrets/
+
+# Backups
+*.bak
+*.backup
+*.old
+*~
+
+# Temporary files
+*.swp
+*.swo
+*.tmp
+.DS_Store
+
+# Runtime
+*.pid
+*.sock
