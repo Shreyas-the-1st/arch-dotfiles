@@ -390,3 +390,15 @@ hl.window_rule({
     match   = { class = "zen" },
     opacity = "0.90 0.84",
 })
+
+hl.env("SAL_USE_VCLPLUGIN", "gtk3")
+hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
+
+hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
+
+hl.window_rule({
+    name    = "translucent-vlc",
+    match   = { class = "vlc" },
+    opacity = "1.0 0.88",
+})
