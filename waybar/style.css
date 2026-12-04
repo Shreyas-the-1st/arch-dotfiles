@@ -41,3 +41,41 @@ window#waybar, #waybar {
   border-right: none;
   border-bottom: 1px solid #4E3B32;
 }
+
+/* Coffee MPRIS Now-Playing Pill */
+#mpris {
+  background-color: rgba(35, 26, 22, 0.88);
+  color: #E6D8CC;
+  border: 1px solid #4E3B32;
+  border-radius: 999px;
+  padding: 2px 12px;
+  margin: 4px 6px;
+}
+
+#mpris.playing {
+  border-color: #9C7A63;
+  color: #E6D8CC;
+}
+
+#mpris.paused {
+  color: #B3927B;
+}
+
+/* Coffee MPRIS Now-Playing Pill */
+#mpris {
+  background-color: rgba(35, 26, 22, 0.88);
+  color: #E6D8CC;
+  border: 1px solid #4E3B32;
+  border-radius: 999px;
+  padding: 2px 12px;
+  margin: 4px 6px;
+}
+
+#mpris.playing {
+  border-color: #9C7A63;
+  color: #E6D8CC;
+}
+
+#mpris.paused {
+  color: #B3927B;
+}

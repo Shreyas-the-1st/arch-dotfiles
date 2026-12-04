@@ -1,67 +1,84 @@
 {
-    "layer": "top",
-    "position": "top",
-    "height": 34,
-    "margin-top": 0,
-    "margin-left": 0,
-    "margin-right": 0,
-    "spacing": 6,
-
-    "modules-left": [
-        "hyprland/workspaces",
-        "hyprland/window"
-    ],
-
-    "modules-center": [
-        "clock"
-    ],
-
-    "modules-right": [
-        "network",
-        "pulseaudio",
-        "battery",
-        "tray"
-    ],
-
-    "hyprland/workspaces": {
-        "format": "{name}",
-        "on-click": "activate",
-        "all-outputs": true
-    },
-
-    "hyprland/window": {
-        "format": "{}",
-        "max-length": 45
-    },
-
-    "clock": {
-        "format": "󰥔  {:%a, %d %b  |  %H:%M}",
-        "tooltip-format": "<tt>{calendar}</tt>"
-    },
-
-    "network": {
-        "format-wifi": "󰖩  {signalStrength}%",
-        "format-ethernet": "󰈀  ETH",
-        "format-disconnected": "󰖪  OFFLINE",
-        "tooltip-format": "{essid} ({ipaddr})"
-    },
-
-    "pulseaudio": {
-        "format": "󰕾  {volume}%",
-        "format-muted": "󰖁  MUTE",
-        "scroll-step": 5
-    },
-
-    "battery": {
-        "format": "󰁹  {capacity}%",
-        "format-charging": "󰂄  {capacity}%",
-        "states": {
-            "warning": 30,
-            "critical": 15
-        }
-    },
-
-    "tray": {
-        "spacing": 8
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "spacing": 6,
+  "modules-left": [
+    "hyprland/workspaces",
+    "hyprland/window",
+    "mpris"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "network",
+    "pulseaudio",
+    "battery",
+    "tray"
+  ],
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "all-outputs": true
+  },
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 45
+  },
+  "clock": {
+    "format": "\udb82\udd54  {:%a, %d %b  |  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  "network": {
+    "format-wifi": "\udb81\udda9  {signalStrength}%",
+    "format-ethernet": "\udb80\ude00  ETH",
+    "format-disconnected": "\udb81\uddaa  OFFLINE",
+    "tooltip-format": "{essid} ({ipaddr})"
+  },
+  "pulseaudio": {
+    "format": "\udb81\udd7e  {volume}%",
+    "format-muted": "\udb81\udd81  MUTE",
+    "scroll-step": 5
+  },
+  "battery": {
+    "format": "\udb80\udc79  {capacity}%",
+    "format-charging": "\udb80\udc84  {capacity}%",
+    "states": {
+      "warning": 30,
+      "critical": 15
     }
+  },
+  "tray": {
+    "spacing": 8
+  },
+  "mpris": {
+    "format": "{player_icon} {status_icon} {dynamic}",
+    "format-paused": "{player_icon} \uf04c {dynamic}",
+    "player-icons": {
+      "default": "\udb80\udf88",
+      "mpd": "\udb80\udf86",
+      "vlc": "\udb81\udd7c",
+      "spotify": "\uf1bc",
+      "zen": "\udb80\ude39"
+    },
+    "status-icons": {
+      "playing": "\uf04b",
+      "paused": "\uf04c"
+    },
+    "dynamic-order": [
+      "title",
+      "artist"
+    ],
+    "title-len": 22,
+    "artist-len": 14,
+    "max-length": 40,
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+  }
 }
