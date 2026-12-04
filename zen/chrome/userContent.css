@@ -1,0 +1,22 @@
+@-moz-document url("about:newtab"), url("about:home"), url("about:blank") {
+  body, html {
+    background-color: rgba(22, 17, 14, 0.42) !important;
+    color: #E6D8CC !important;
+    --newtab-background-color: rgba(22, 17, 14, 0.42) !important;
+    --newtab-background-color-secondary: rgba(35, 26, 22, 0.58) !important;
+    --newtab-primary-action-background: #9C7A63 !important;
+    --newtab-text-primary-color: #E6D8CC !important;
+  }
+}
+
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-background: #16110E !important;
+    --in-content-page-color: #E6D8CC !important;
+    --in-content-box-background: #231A16 !important;
+    --in-content-primary-button-background: #9C7A63 !important;
+    --in-content-primary-button-background-hover: #B3927B !important;
+    --in-content-primary-button-text-color: #16110E !important;
+    --in-content-accent-color: #9C7A63 !important;
+  }
+}

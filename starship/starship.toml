@@ -1,0 +1,29 @@
+format = """
+[╭─](bold #785A46)$username$hostname$directory$git_branch$git_status
+[╰─](bold #785A46)$character"""
+
+[username]
+show_always = true
+style_user = "bold #E6D8CC"
+style_root = "bold #B36F60"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "bold #9C7A63"
+format = "[@$hostname]($style) "
+
+[directory]
+style = "bold #B3927B"
+format = "[$path]($style) "
+
+[git_branch]
+style = "bold #856854"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "bold #9E5B4C"
+
+[character]
+success_symbol = "[❯](bold #9C7A63)"
+error_symbol = "[❯](bold #9E5B4C)"
