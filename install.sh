@@ -11,6 +11,7 @@ sudo pacman -S --needed --noconfirm \
   zsh starship fastfetch neovim neovide ttf-jetbrains-mono-nerd \
   papirus-icon-theme xdg-desktop-portal-gtk gnome-themes-extra qt5ct qt6ct \
   libreoffice-fresh hunspell hunspell-en_us vlc ffmpeg evince loupe \
+  playerctl mpd mpd-mpris rmpc cava \
   grim slurp swappy wl-clipboard cliphist pavucontrol btop
 
 if command -v yay >/dev/null 2>&1; then
@@ -20,11 +21,20 @@ else
   echo "!! 'yay' not found — skipping AUR packages (zen-browser-bin, bibata-cursor-theme, papirus-folders-git)."
 fi
 
+echo "==> Setting timezone to Asia/Kolkata and enabling NTP sync..."
+sudo timedatectl set-timezone Asia/Kolkata 2>/dev/null || true
+sudo timedatectl set-ntp true 2>/dev/null || true
+
 echo "==> Backing up existing configs to $BACKUP_DIR..."
-mkdir -p "$BACKUP_DIR" "$HOME/.config" "$HOME/Pictures/Wallpapers" "$HOME/Pictures/Screenshots"
-for d in fastfetch gtk-3.0 gtk-4.0 hypr kitty mako neovide nvim qt5ct qt6ct waybar wofi; do
+mkdir -p "$BACKUP_DIR" "$HOME/.config" "$HOME/.config/mpd/playlists" \
+  "$HOME/Pictures/Wallpapers" "$HOME/Pictures/Screenshots" "$HOME/Music"
+
+for d in cava fastfetch gtk-3.0 gtk-4.0 hypr kitty mako mpd neovide nvim qt5ct qt6ct rmpc waybar wofi; do
   [ -e "$HOME/.config/$d" ] && cp -rf "$HOME/.config/$d" "$BACKUP_DIR/"
-  [ -d "$REPO_DIR/$d" ] && rm -rf "$HOME/.config/$d" && cp -rf "$REPO_DIR/$d" "$HOME/.config/"
+  if [ -d "$REPO_DIR/$d" ]; then
+    mkdir -p "$HOME/.config/$d"
+    cp -rf "$REPO_DIR/$d/." "$HOME/.config/$d/"
+  fi
 done
 
 for f in starship.toml kdeglobals; do
@@ -51,6 +61,9 @@ gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' 2>/dev/null |
 gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Amber' 2>/dev/null || true
 command -v papirus-folders >/dev/null 2>&1 && papirus-folders -C brown --theme Papirus-Dark || true
+
+echo "==> Enabling MPD and MPRIS user services..."
+systemctl --user enable --now mpd.service mpd-mpris.service 2>/dev/null || true
 
 echo "==> Configuring Zsh environment variables..."
 touch "$HOME/.zshrc"
