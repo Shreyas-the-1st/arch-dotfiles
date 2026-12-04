@@ -1,0 +1,27 @@
+[General]
+LookAndFeelPackage=org.kde.breezedark.desktop
+ColorScheme=CoffeeRoast
+Name=Coffee Roast
+
+[Icons]
+Theme=Papirus-Dark
+
+[Colors:Window]
+BackgroundNormal=22,17,14
+BackgroundAlternate=35,26,22
+ForegroundNormal=230,216,204
+DecorationFocus=156,122,99
+DecorationHover=120,90,70
+
+[Colors:View]
+BackgroundNormal=28,22,18
+BackgroundAlternate=35,26,22
+ForegroundNormal=230,216,204
+DecorationFocus=156,122,99
+DecorationHover=120,90,70
+
+[Colors:Selection]
+BackgroundNormal=156,122,99
+BackgroundAlternate=120,90,70
+ForegroundNormal=22,17,14
+ForegroundActive=22,17,14

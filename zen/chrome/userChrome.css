@@ -1,0 +1,39 @@
+:root, #main-window {
+  --zen-primary-color: #9C7A63 !important;
+  --zen-colors-primary: #9C7A63 !important;
+  --zen-colors-secondary: rgba(22, 17, 14, 0.45) !important;
+  --zen-colors-tertiary: rgba(28, 21, 17, 0.58) !important;
+  --zen-colors-border: #4E3B32 !important;
+  --zen-main-browser-background: rgba(22, 17, 14, 0.45) !important;
+  --zen-main-browser-background-toolbar: rgba(22, 17, 14, 0.45) !important;
+  --toolbar-bgcolor: rgba(22, 17, 14, 0.45) !important;
+  --toolbar-color: #E6D8CC !important;
+  --lwt-accent-color: rgba(22, 17, 14, 0.45) !important;
+  --lwt-text-color: #E6D8CC !important;
+  --toolbar-field-background-color: rgba(28, 21, 17, 0.58) !important;
+  --toolbar-field-color: #E6D8CC !important;
+  --toolbar-field-border-color: #4E3B32 !important;
+  --toolbar-field-focus-border-color: #9C7A63 !important;
+  --arrowpanel-background: #231A16 !important;
+  --arrowpanel-color: #E6D8CC !important;
+  --arrowpanel-border-color: #4E3B32 !important;
+}
+
+#main-window, #navigator-toolbox, #zen-appcontent-wrapper, #zen-tabbox-wrapper {
+  background-color: rgba(22, 17, 14, 0.45) !important;
+  background-image: none !important;
+}
+
+#urlbar-background {
+  background-color: rgba(28, 21, 17, 0.58) !important;
+  border: 1px solid #4E3B32 !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background {
+  border-color: #9C7A63 !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-background {
+  background-color: rgba(156, 122, 99, 0.32) !important;
+  border: 1px solid #9C7A63 !important;
+}

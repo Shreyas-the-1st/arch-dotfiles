@@ -100,8 +100,8 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(8cc8ffee)", "rgba(dce8f8ee)", "rgba(4a89dcee)"}, angle = 45 },
-            inactive_border = "rgba(3b4a6688)",
+            active_border   = { colors = {"rgba(9c7a63ee)", "rgba(b3927bee)", "rgba(6f5241ee)"}, angle = 45 },
+            inactive_border = "rgba(3a2c25aa)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -125,12 +125,12 @@ hl.config({
             enabled      = true,
             range        = 12,
             render_power = 3,
-            color        = 0x99070b14,
+            color        = 0xee16110e,
         },
 
         blur = {
             enabled   = true,
-            size      = 4,
+            size      = 6,
             passes    = 2,
             vibrancy  = 0.18,
         },
@@ -375,3 +375,18 @@ hl.window_rule({
     float = true,
 })
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("gtk-launch rstudio"))
+
+hl.env("XCURSOR_THEME", "Bibata-Modern-Amber")
+hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Amber")
+
+hl.window_rule({
+    name    = "translucent-nemo",
+    match   = { class = "nemo" },
+    opacity = "0.90 0.80",
+})
+
+hl.window_rule({
+    name    = "translucent-zen",
+    match   = { class = "zen" },
+    opacity = "0.90 0.84",
+})
