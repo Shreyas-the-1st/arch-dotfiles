@@ -31,3 +31,13 @@ window#waybar {
   margin: 4px 3px;
   border: 1px solid #4E3B32;
 }
+
+/* Flush top-edge bar override */
+window#waybar, #waybar {
+  margin: 0px;
+  border-radius: 0px;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: 1px solid #4E3B32;
+}
