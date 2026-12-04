@@ -406,3 +406,5 @@ hl.window_rule({
 hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd('grim ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png'))
+
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(terminal .. " -e rmpc"))
