@@ -152,7 +152,7 @@ Rectangle {
             TextInput {
                 id: userInput
                 width: 260
-                height: 20
+                height: 22
                 text: userModel.lastUser !== "" ? userModel.lastUser : "shreyas"
                 color: "#E6D8CC"
                 font.family: "JetBrainsMono Nerd Font"
@@ -163,6 +163,13 @@ Rectangle {
                 selectByMouse: true
                 KeyNavigation.tab: passwordInput
                 Keys.onReturnPressed: passwordInput.focus = true
+
+                cursorDelegate: Rectangle {
+                    width: 2.5
+                    height: 18
+                    radius: 1
+                    color: "#B3927B"
+                }
             }
 
             Column {
@@ -171,17 +178,24 @@ Rectangle {
                 TextInput {
                     id: passwordInput
                     width: 260
-                    height: 24
+                    height: 30
                     echoMode: TextInput.Password
                     passwordCharacter: "•"
                     color: "#E6D8CC"
                     font.family: "JetBrainsMono Nerd Font"
-                    font.pixelSize: 14
+                    font.pixelSize: 16
                     font.letterSpacing: 3
                     focus: true
                     KeyNavigation.tab: userInput
                     onTextChanged: root.authFailed = false
                     Keys.onReturnPressed: sddm.login(userInput.text, passwordInput.text, root.sessionIndex)
+
+                    cursorDelegate: Rectangle {
+                        width: 3
+                        height: 22
+                        radius: 1
+                        color: "#B3927B"
+                    }
                 }
 
                 Rectangle {
