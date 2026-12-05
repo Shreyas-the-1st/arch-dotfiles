@@ -173,7 +173,7 @@ Rectangle {
             }
 
             Column {
-                spacing: 4
+                spacing: 6
 
                 TextInput {
                     id: passwordInput
