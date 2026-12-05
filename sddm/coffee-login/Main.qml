@@ -165,8 +165,8 @@ Rectangle {
                 Keys.onReturnPressed: passwordInput.focus = true
 
                 cursorDelegate: Rectangle {
-                    width: 2.5
-                    height: 18
+                    width: 2.2
+                    height: 16
                     radius: 1
                     color: "#B3927B"
                 }
@@ -191,8 +191,8 @@ Rectangle {
                     Keys.onReturnPressed: sddm.login(userInput.text, passwordInput.text, root.sessionIndex)
 
                     cursorDelegate: Rectangle {
-                        width: 3
-                        height: 22
+                        width: 2.6
+                        height: 20
                         radius: 1
                         color: "#B3927B"
                     }
