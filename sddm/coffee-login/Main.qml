@@ -126,7 +126,7 @@ Rectangle {
                 text: Qt.formatDateTime(new Date(), "dddd, MMM dd").toUpperCase()
                 color: "#9C7A63"
                 font.family: "JetBrainsMono Nerd Font"
-                font.pixelSize: 12.5
+                font.pixelSize: 14
                 font.letterSpacing: 2.5
             }
 
