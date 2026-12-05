@@ -56,7 +56,7 @@ Rectangle {
                 radius: 4
                 color: pillMouse.containsMouse ? "#4E3B32" : "#E0231A16"
                 border.width: 1
-                border.color: "#4E3B32"
+                border.color: pillMouse.containsMouse ? "#B3927B" : "#9C7A63"
 
                 Text {
                     id: pillText
@@ -64,7 +64,7 @@ Rectangle {
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     text: modelData.label
-                    color: pillMouse.containsMouse ? "#E6D8CC" : "#B3927B"
+                    color: "#E6D8CC"
                     font.family: "JetBrains Mono"
                     font.pixelSize: 12
                     font.weight: Font.Normal
@@ -176,7 +176,7 @@ Rectangle {
             radius: 4
             color: loginMouse.containsMouse ? "#4E3B32" : "#E0231A16"
             border.width: 1
-            border.color: "#4E3B32"
+            border.color: pillMouse.containsMouse ? "#B3927B" : "#9C7A63"
 
             Text {
                 id: loginLabel
@@ -184,7 +184,7 @@ Rectangle {
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 text: root.authFailed ? "Retry" : "Log in"
-                color: loginMouse.containsMouse ? "#E6D8CC" : "#B3927B"
+                color: "#E6D8CC"
                 font.family: "JetBrains Mono"
                 font.pixelSize: 12
                 font.weight: Font.Normal
