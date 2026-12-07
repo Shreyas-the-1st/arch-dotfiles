@@ -33,13 +33,7 @@
     "format": "\udb82\udd54  {:%a, %d %b  |  %H:%M}",
     "tooltip-format": "<tt>{calendar}</tt>"
   },
-  "network": {
-    "format-wifi": "\udb81\udda9  {signalStrength}%",
-    "format-ethernet": "\udb80\ude00  ETH",
-    "format-disconnected": "\udb81\uddaa  OFFLINE",
-    "tooltip-format": "{essid} ({ipaddr})"
-  },
- "network": {
+"network": {
     "format-wifi": "󰤨  {essid}",
     "format-ethernet": "󰈀  {ipaddr}",
     "format-disconnected": "󰤭  Offline",

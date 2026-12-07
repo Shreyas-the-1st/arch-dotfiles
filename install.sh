@@ -6,6 +6,7 @@ BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
 
 echo "==> Installing official Arch packages..."
 sudo pacman -S --needed --noconfirm \
+  bluetui \
   hyprland hyprpaper hyprlock hypridle waybar kitty wofi mako \
   nemo file-roller p7zip unzip unrar gvfs gvfs-mtp tumbler ffmpegthumbnailer \
   zsh starship fastfetch neovim neovide ttf-jetbrains-mono-nerd \
