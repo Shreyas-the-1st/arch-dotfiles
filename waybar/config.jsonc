@@ -16,9 +16,9 @@
   ],
   "modules-right": [
     "network",
+    "bluetooth",
     "pulseaudio",
-    "battery",
-    "tray"
+    "battery"
   ],
   "hyprland/workspaces": {
     "format": "{name}",
@@ -38,6 +38,21 @@
     "format-ethernet": "\udb80\ude00  ETH",
     "format-disconnected": "\udb81\uddaa  OFFLINE",
     "tooltip-format": "{essid} ({ipaddr})"
+  },
+ "network": {
+    "format-wifi": "󰤨  {essid}",
+    "format-ethernet": "󰈀  {ipaddr}",
+    "format-disconnected": "󰤭  Offline",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%) — {ipaddr}",
+    "on-click": "kitty --class float-tui -e env NEWT_COLORS='root=white,default border=brown,default window=white,default shadow=black,default title=yellow,default button=black,brown actbutton=black,yellow compactbutton=white,default listbox=white,default actlistbox=black,brown entry=white,black label=white,default' nmtui"
+  },
+  "bluetooth": {
+    "format": "󰂯  {status}",
+    "format-connected": "󰂱  {device_alias}",
+    "format-disabled": "󰂲  Off",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias} ({device_battery_percentage}%)",
+    "on-click": "kitty --class float-tui -e bluetui"
   },
   "pulseaudio": {
     "format": "\udb81\udd7e  {volume}%",
