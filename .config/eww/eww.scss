@@ -1,0 +1,70 @@
+* {
+  all: unset;
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+}
+
+window,
+window.background {
+  background: transparent;
+}
+
+.volume-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background-color: rgba(22, 17, 14, 0.18);
+  border: none;
+}
+
+.header-row {
+  margin-bottom: 12px;
+}
+
+.mute-btn {
+  margin-right: 10px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background-color: rgba(78, 59, 50, 0.25);
+  color: #e6d8cc;
+  font-size: 15px;
+}
+
+.mute-btn:hover {
+  background-color: rgba(156, 122, 99, 0.35);
+}
+
+.title-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e6d8cc;
+}
+
+.value-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #b3927b;
+}
+
+scale.volume-slider trough {
+  min-height: 6px;
+  border-radius: 999px;
+  background-color: rgba(78, 59, 50, 0.45);
+}
+
+scale.volume-slider trough highlight {
+  min-height: 6px;
+  border-radius: 999px;
+  background-color: #e6d8cc;
+}
+
+scale.volume-slider trough slider {
+  min-width: 16px;
+  min-height: 16px;
+  margin: -5px 0;
+  border-radius: 999px;
+  background-color: #16110e;
+  border: 2px solid #e6d8cc;
+}
+
+scale.volume-slider.muted trough highlight {
+  background-color: #b3927b;
+}

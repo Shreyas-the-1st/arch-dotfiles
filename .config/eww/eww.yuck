@@ -1,0 +1,37 @@
+(defpoll volume :interval "1s"
+  "wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}'")
+
+(defpoll muted :interval "1s"
+  "wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo true || echo false")
+
+(defwindow volume-popup
+  :monitor 0
+  :namespace "eww-volume"
+  :geometry (geometry :x "12px"
+                      :y "8px"
+                      :width "270px"
+                      :anchor "top right")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  (box :class "volume-card"
+       :orientation "v"
+       :space-evenly false
+    (box :class "header-row"
+         :orientation "h"
+         :space-evenly false
+      (button :class "mute-btn"
+              :onclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && eww update muted=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo true || echo false)"
+        {muted == "true" ? "󰖁" : "󰕾"})
+      (label :class "title-label"
+             :text "Volume"
+             :halign "start"
+             :hexpand true)
+      (label :class "value-label"
+             :text "${volume}%"
+             :halign "end"))
+    (scale :class {muted == "true" ? "volume-slider muted" : "volume-slider"}
+           :min 0
+           :max 100
+           :value volume
+           :onchange "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ {}% && eww update volume=$(printf '%.0f' {})")))
