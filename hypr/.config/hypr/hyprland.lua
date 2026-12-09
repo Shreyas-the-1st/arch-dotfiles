@@ -204,7 +204,6 @@ hl.config({
 -- See https://wiki.hypr.land/configuring/layouts/scrolling-layout/ for more
 hl.config({
     scrolling = {
-        fullscreen_on_one_column = true,
     },
 })
 
@@ -226,7 +225,6 @@ hl.config({
 
 hl.config({
     layers = {
-        allow_new_top_layers_over_existing_fullscreen = true, -- Set to false to make newly mapped top layers render below existing covering fullscreen window
     },
 })
 
@@ -351,7 +349,6 @@ hl.window_rule({
         title      = "^$",
         xwayland   = true,
         float      = true,
-        fullscreen = false,
         pin        = false,
     },
 
@@ -409,24 +406,4 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd('grim ~/Pictures/Screenshots/$(date +%Y
 
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(terminal .. " -e rmpc"))
 
-for k, v in pairs({
-    XDG_CURRENT_DESKTOP = "Hyprland", XDG_SESSION_TYPE = "wayland", XDG_SESSION_DESKTOP = "Hyprland",
-    XCURSOR_THEME = "Bibata-Modern-Amber", HYPRCURSOR_THEME = "Bibata-Modern-Amber",
-    QT_QPA_PLATFORM = "wayland;xcb", QT_QPA_PLATFORMTHEME = "qt6ct",
-    ELECTRON_OZONE_PLATFORM_HINT = "auto", SAL_USE_VCLPLUGIN = "gtk3", ADW_DEBUG_COLOR_SCHEME = "prefer-dark",
-}) do hl.env(k, v) end
-
-hl.on("hyprland.start", function()
-    for _, cmd in ipairs({
-        "systemctl --user start hyprpolkitagent",
-        "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
-        "wl-paste --type text --watch cliphist store",
-        "wl-paste --type image --watch cliphist store",
-        "eww daemon", "python3 ~/.config/eww/hover-volume.py",
-    }) do hl.exec_cmd(cmd) end
-end)
-
-hl.window_rule({ name = "float-tui", match = { class = "^(float-tui)$" }, float = true, size = "620 440", move = "100%-640 44" })
-hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd("cliphist list | wofi --dmenu | cliphist decode | wl-copy"))
-hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("grim ~/Pictures/Screenshots/$(date +%Y%m%d-%H%M%S).png"))
+hl.bind(mainMod .. " + F", function() hl.dispatch("fullscreen", "0") end)
