@@ -5,7 +5,7 @@
   border-radius: 6px;
 }
 window#waybar {
-  background-color: #16110E;
+  background-color: rgba(22, 17, 14, 0.72);
   color: #E6D8CC;
   border-bottom: 2px solid #4E3B32;
 }
@@ -17,15 +17,15 @@ window#waybar {
 }
 #workspaces button.active {
   background-color: #9C7A63;
-  color: #16110E;
+  color: rgba(22, 17, 14, 0.72);
   font-weight: bold;
 }
 #workspaces button:hover {
-  background-color: #231A16;
+  background-color: rgba(35, 26, 22, 0.75);
   color: #E6D8CC;
 }
 #clock, #battery, #network, #pulseaudio, #cpu, #memory, #tray, #window {
-  background-color: #231A16;
+  background-color: rgba(35, 26, 22, 0.75);
   color: #E6D8CC;
   padding: 2px 10px;
   margin: 4px 3px;
@@ -82,7 +82,7 @@ window#waybar, #waybar {
 
 #network,
 #bluetooth {
-    background-color: #231A16;
+    background-color: rgba(35, 26, 22, 0.75);
     color: #E6D8CC;
     padding: 2px 10px;
     margin: 4px 3px;

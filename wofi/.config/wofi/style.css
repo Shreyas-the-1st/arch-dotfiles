@@ -1,5 +1,5 @@
 window {
-  background-color: #16110E;
+  background-color: rgba(22, 17, 14, 0.72);
   border: 2px solid #9C7A63;
   border-radius: 10px;
   font-family: "JetBrainsMono Nerd Font", monospace;
@@ -7,14 +7,14 @@ window {
 #input {
   margin: 8px;
   padding: 6px 10px;
-  background-color: #231A16;
+  background-color: rgba(35, 26, 22, 0.75);
   color: #E6D8CC;
   border: 1px solid #4E3B32;
 }
 #entry:selected {
   background-color: #9C7A63;
-  color: #16110E;
+  color: rgba(22, 17, 14, 0.72);
   border-radius: 6px;
 }
 #text { color: #E6D8CC; }
-#text:selected { color: #16110E; font-weight: bold; }
+#text:selected { color: rgba(22, 17, 14, 0.72); font-weight: bold; }

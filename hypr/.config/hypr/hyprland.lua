@@ -407,3 +407,7 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd('grim ~/Pictures/Screenshots/$(date +%Y
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(terminal .. " -e rmpc"))
 
 hl.bind(mainMod .. " + F", function() hl.dispatch("fullscreen", "0") end)
+
+for _, ns in ipairs({ "waybar", "wofi", "notifications", "gtk-layer-shell" }) do
+    hl.layer_rule({ name = "blur-" .. ns, match = { namespace = "^(" .. ns .. ")$" }, blur = true })
+end
