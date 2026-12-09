@@ -1,0 +1,7 @@
+bibata-cursor-theme
+eww
+gruvbox-material-gtk-theme-git
+papirus-folders-git
+yay
+yay-debug
+zen-browser-bin

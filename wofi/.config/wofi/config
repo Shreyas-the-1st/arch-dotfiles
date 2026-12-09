@@ -1,0 +1,11 @@
+width=520
+height=360
+location=center
+show=drun
+prompt=Search...
+allow_markup=true
+no_actions=true
+insensitive=true
+allow_images=true
+image_size=28
+gtk_dark=true

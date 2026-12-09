@@ -1,23 +1,10 @@
-# Secrets
+# Runtime-modified app states
+btop/.config/btop/btop.conf
+mpd/.config/mpd/database
+mpd/.config/mpd/state
+mpd/.config/mpd/sticker.sql
+
+# Untracked local overrides & secrets
+*.local
 .env
-.env.*
-*.pem
-*.key
-*.secret
-secrets/
-
-# Backups
-*.bak
-*.backup
-*.old
-*~
-
-# Temporary files
-*.swp
-*.swo
-*.tmp
-.DS_Store
-
-# Runtime
-*.pid
-*.sock
+*.bak*
