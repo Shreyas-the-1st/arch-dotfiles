@@ -385,7 +385,7 @@ hl.window_rule({
 hl.window_rule({
     name    = "translucent-zen",
     match   = { class = "zen" },
-    opacity = "0.97 0.92",
+    opacity = "0.78 0.70",
 })
 
 hl.env("SAL_USE_VCLPLUGIN", "gtk3")
