@@ -411,3 +411,16 @@ hl.bind(mainMod .. " + F", function() hl.dispatch("fullscreen", "0") end)
 for _, ns in ipairs({ "waybar", "wofi", "notifications", "gtk-layer-shell" }) do
     hl.layer_rule({ name = "blur-" .. ns, match = { namespace = "^(" .. ns .. ")$" }, blur = true })
 end
+
+-- Arch Linux ASCII screensaver
+hl.window_rule({
+    name        = "arch-screensaver",
+    match       = { class = "^(arch-screensaver)$" },
+    fullscreen  = true,
+    float       = true,
+    pin         = true,
+    border_size = 0,
+    no_shadow   = true,
+    no_anim     = true,
+    opaque      = true,
+})
