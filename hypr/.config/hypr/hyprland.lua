@@ -417,8 +417,6 @@ hl.window_rule({
     name        = "arch-screensaver",
     match       = { class = "^(arch-screensaver)$" },
     fullscreen  = true,
-    float       = true,
-    pin         = true,
     border_size = 0,
     no_shadow   = true,
     no_anim     = true,
