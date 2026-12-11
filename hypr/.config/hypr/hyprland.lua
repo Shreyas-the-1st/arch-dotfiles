@@ -55,7 +55,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("hyprpaper")
   hl.exec_cmd("hypridle")
   hl.exec_cmd("eww daemon")
-  hl.exec_cmd("$HOME/.local/bin/hover-volume")
+  hl.exec_cmd("$HOME/.local/bin/bragi")
   hl.exec_cmd(terminal)
 end)
 

@@ -4,7 +4,7 @@
 (defpoll muted :interval "250ms" :initial "false"
   "wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo true || echo false")
 
-(defwindow volume-popup
+(defwindow bragi
   :monitor 0
   :geometry (geometry :x "10px"
                       :y "6px"
