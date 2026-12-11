@@ -373,8 +373,8 @@ hl.window_rule({
 })
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("gtk-launch rstudio"))
 
-hl.env("XCURSOR_THEME", "Bibata-Modern-Amber")
-hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Amber")
+hl.env("XCURSOR_THEME", "Kami-v2-MatteGray-Premium-HD")
+hl.env("HYPRCURSOR_THEME", "Kami-v2-MatteGray-Premium-HD")
 
 hl.window_rule({
     name    = "translucent-nemo",
@@ -423,8 +423,5 @@ hl.window_rule({
     opaque      = true,
 })
 
--- Cursor theme
-hl.env = {
-  "XCURSOR_THEME,Kami-v2-MatteGray-Premium-HD",
-  "XCURSOR_SIZE,24",
-}
+
+
