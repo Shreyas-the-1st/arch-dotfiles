@@ -54,6 +54,8 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("mako")
   hl.exec_cmd("hyprpaper")
   hl.exec_cmd("hypridle")
+  hl.exec_cmd("eww daemon")
+  hl.exec_cmd("python3 $HOME/.config/eww/hover-volume.py")
   hl.exec_cmd(terminal)
 end)
 
