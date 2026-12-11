@@ -4,4 +4,5 @@ gruvbox-material-gtk-theme-git
 papirus-folders-git
 yay
 yay-debug
+ytm-rs-bin
 zen-browser-bin
