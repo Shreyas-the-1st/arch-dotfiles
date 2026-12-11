@@ -406,6 +406,7 @@ hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swapp
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd('grim ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png'))
 
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(terminal .. " -e rmpc"))
+hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("ytm-rs"))
 
 hl.bind(mainMod .. " + F", function() hl.dispatch("fullscreen", "0") end)
 
