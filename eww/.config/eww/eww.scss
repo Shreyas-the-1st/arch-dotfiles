@@ -5,43 +5,30 @@
 
 .vol-card {
   background-color: #16110e;
-  border: 1.5px solid #e6d8cc;
-  border-radius: 14px;
-  padding: 15px 18px;
+  border: none;
+  border-radius: 11px;
+  padding: 10px 14px;
 }
 
 .vol-badge {
-  background-color: #16110e;
-  border: 1.5px solid #e6d8cc;
-  border-radius: 10px;
-  min-width: 52px;
-  min-height: 52px;
-  padding: 5px;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  background-color: #231a16;
+  border: none;
+  border-radius: 8px;
+  min-width: 38px;
+  min-height: 38px;
 }
 
 .vol-badge:hover {
-  background-color: #231a16;
-}
-
-.vol-badge-inner {
-  background-color: #2a201b;
-  border-radius: 6px;
-  min-width: 40px;
-  min-height: 40px;
+  background-color: #2e221d;
 }
 
 .vol-kanji {
   color: #e6d8cc;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .vol-badge.muted {
-  border-color: #4e3b32;
-}
-
-.vol-badge.muted .vol-badge-inner {
   background-color: #1c1512;
 }
 
@@ -50,30 +37,29 @@
 }
 
 .vol-slider-wrap {
-  padding: 0 4px;
+  padding: 0 2px;
 }
 
 .vol-scale trough {
   background-color: #16110e;
   border: 1.5px solid #e6d8cc;
-  border-radius: 4px;
-  min-height: 8px;
+  border-radius: 3px;
+  min-height: 6px;
 }
 
 .vol-scale trough highlight {
   background-color: #9c7a63;
-  border-radius: 3px;
-  min-height: 8px;
+  border-radius: 2px;
+  min-height: 6px;
 }
 
 .vol-scale trough slider {
   background-color: #16110e;
   border: 1.5px solid #e6d8cc;
-  border-radius: 7px;
-  min-width: 22px;
-  min-height: 44px;
-  margin: -18px 0;
-  transition: background-color 120ms ease;
+  border-radius: 5px;
+  min-width: 16px;
+  min-height: 32px;
+  margin: -13px 0;
 }
 
 .vol-scale trough slider:hover {
