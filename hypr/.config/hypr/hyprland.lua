@@ -422,3 +422,9 @@ hl.window_rule({
     no_anim     = true,
     opaque      = true,
 })
+
+-- Cursor theme
+hl.env = {
+  "XCURSOR_THEME,Kami-v2-MatteGray-Premium-HD",
+  "XCURSOR_SIZE,24",
+}
