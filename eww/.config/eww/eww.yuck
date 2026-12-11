@@ -1,15 +1,15 @@
-(defpoll volume :interval "1s" :initial "0"
+(defpoll volume :interval "250ms" :initial "0"
   "wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{printf \"%d\", $2 * 100}'")
 
-(defpoll muted :interval "1s" :initial "false"
+(defpoll muted :interval "250ms" :initial "false"
   "wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo true || echo false")
 
 (defwindow volume-popup
   :monitor 0
-  :geometry (geometry :x "12px"
-                      :y "8px"
-                      :width "300px"
-                      :height "86px"
+  :geometry (geometry :x "10px"
+                      :y "6px"
+                      :width "240px"
+                      :height "62px"
                       :anchor "top right")
   :stacking "overlay"
   :exclusive false
@@ -17,13 +17,10 @@
   (box :class "vol-card"
        :orientation "h"
        :space-evenly false
-       :spacing 16
+       :spacing 12
     (button :class {muted == "true" ? "vol-badge muted" : "vol-badge"}
-            :onclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-      (box :class "vol-badge-inner"
-           :halign "center"
-           :valign "center"
-        (label :class "vol-kanji" :text "水")))
+            :onclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle &"
+      (label :class "vol-kanji" :text "水"))
     (box :class "vol-slider-wrap"
          :hexpand true
          :valign "center"
@@ -32,4 +29,4 @@
              :max 101
              :value volume
              :orientation "h"
-             :onchange "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ {}%"))))
+             :onchange "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ {}% &"))))
