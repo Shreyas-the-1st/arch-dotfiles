@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
-PACKAGES=(btop cava eww fastfetch git gtk-3.0 gtk-4.0 hypr kitty mako mpd neovide nvim plasma qt5ct qt6ct rmpc starship walls waybar wofi zsh)
+PACKAGES=(btop cava bragi fastfetch git gtk-3.0 gtk-4.0 hypr kitty mako mpd neovide nvim plasma qt5ct qt6ct rmpc starship walls waybar wofi zsh)
 
 echo "==> Installing packages..."
 sudo pacman -S --needed --noconfirm stow hyprpolkitagent brightnessctl
@@ -14,7 +14,7 @@ fi
 
 echo "==> Backing up conflicts and stowing dotfiles..."
 mkdir -p "$BACKUP_DIR" "$HOME/.config/mpd/playlists" "$HOME/Pictures/Screenshots" "$HOME/Music"
-for t in .zshrc .zprofile .gitconfig .config/starship.toml .config/kdeglobals .config/btop/themes .config/cava .config/eww .config/fastfetch .config/gtk-3.0 .config/gtk-4.0 .config/hypr .config/kitty .config/mako .config/mpd/mpd.conf .config/neovide .config/nvim .config/qt5ct .config/qt6ct .config/rmpc .config/waybar .config/wofi Pictures/Wallpapers; do
+for t in .zshrc .zprofile .gitconfig .config/starship.toml .config/kdeglobals .config/btop/themes .config/cava .config/bragi .config/fastfetch .config/gtk-3.0 .config/gtk-4.0 .config/hypr .config/kitty .config/mako .config/mpd/mpd.conf .config/neovide .config/nvim .config/qt5ct .config/qt6ct .config/rmpc .config/waybar .config/wofi Pictures/Wallpapers; do
   [ -e "$HOME/$t" ] && [ ! -L "$HOME/$t" ] && mkdir -p "$BACKUP_DIR/$(dirname "$t")" && mv "$HOME/$t" "$BACKUP_DIR/$t"
 done
 cd "$REPO_DIR" && stow -R -v -t "$HOME" "${PACKAGES[@]}"
@@ -24,7 +24,7 @@ sed -i -E "s|/home/[^/]+/.config|$HOME/.config|g" "$HOME/.config/qt5ct/qt5ct.con
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark' 2>/dev/null || true
-gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Amber' 2>/dev/null || true
+gsettings set org.gnome.desktop.interface cursor-theme 'Kami-v2-MatteGray-Premium-HD' 2>/dev/null || true
 command -v papirus-folders >/dev/null 2>&1 && papirus-folders -C brown --theme Papirus-Dark || true
 systemctl --user enable --now mpd.service mpd-mpris.service 2>/dev/null || true
 
