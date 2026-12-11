@@ -34,7 +34,7 @@ A warm, espresso-toned **Hyprland** desktop environment on Arch Linux.
 | Category | Tool |
 | --- | --- |
 | Window manager | [Hyprland](https://hyprland.org/) (`hyprland.lua` via `hyprlua` + `hyprland.conf`) |
-| Bar & widgets | Waybar, Eww (volume slider) |
+| Bar & widgets | Waybar, Bragi (Eww volume slider) |
 | Launcher | Wofi |
 | Notifications | Mako |
 | Screensaver | Custom zero-dependency Rust + Kitty ASCII screensaver (`arch-screensaver`) |
