@@ -164,7 +164,7 @@ int main(void) {
         "hl.bind(\"SUPER + L\", hl.dsp.exec_cmd(\"hyprlock\"))",
         "hl.bind(\"SUPER + E\", hl.dsp.exec_cmd(\"nemo\"))",
         "hl.bind(\"SUPER + V\", hl.dsp.window.float({ action = \"toggle\" }))",
-        "hl.bind(\"SUPER + D\", hl.dsp.exec_cmd(\"env QT_QPA_PLATFORMTHEME=qt5ct SAL_USE_VCLPLUGIN=gtk3 wofi --show drun\"))",
+        "hl.bind(\"SUPER + D\", hl.dsp.exec_cmd(\"pkill -x wofi || env QT_QPA_PLATFORMTHEME=qt5ct SAL_USE_VCLPLUGIN=gtk3 wofi --show drun\"))",
         "hl.bind(\"SUPER + P\", hl.dsp.window.pseudo())",
         "hl.bind(\"SUPER + J\", hl.dsp.layout(\"togglesplit\"))",
         "hl.bind(\"SUPER + left\", hl.dsp.focus({ direction = \"left\" }))",
