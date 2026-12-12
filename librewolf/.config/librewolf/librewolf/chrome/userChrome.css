@@ -1,0 +1,69 @@
+:root {
+  --espresso-bg: #16110E;
+  --espresso-surface: #231A16;
+  --espresso-border: #4E3B32;
+  --espresso-crema: #9C7A63;
+  --espresso-latte: #B3927B;
+  --espresso-foam: #E6D8CC;
+
+  --lwt-accent-color: var(--espresso-bg) !important;
+  --lwt-text-color: var(--espresso-foam) !important;
+  --toolbar-bgcolor: var(--espresso-bg) !important;
+  --toolbar-color: var(--espresso-foam) !important;
+  --toolbar-field-background-color: var(--espresso-surface) !important;
+  --toolbar-field-color: var(--espresso-foam) !important;
+  --toolbar-field-border-color: var(--espresso-border) !important;
+  --toolbar-field-focus-background-color: var(--espresso-surface) !important;
+  --toolbar-field-focus-border-color: var(--espresso-crema) !important;
+  --sidebar-background-color: var(--espresso-bg) !important;
+  --sidebar-text-color: var(--espresso-foam) !important;
+  --sidebar-border-color: var(--espresso-border) !important;
+  --arrowpanel-background: var(--espresso-surface) !important;
+  --arrowpanel-color: var(--espresso-foam) !important;
+  --arrowpanel-border-color: var(--espresso-border) !important;
+  --tab-selected-bgcolor: var(--espresso-surface) !important;
+  --tab-selected-textcolor: var(--espresso-foam) !important;
+}
+
+* {
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+#navigator-toolbox,
+#nav-bar,
+#PersonalToolbar,
+#sidebar-main,
+#sidebar-box {
+  background-color: var(--espresso-bg) !important;
+  color: var(--espresso-foam) !important;
+  border-color: var(--espresso-border) !important;
+}
+
+#urlbar-background {
+  background-color: var(--espresso-surface) !important;
+  border: 1px solid var(--espresso-border) !important;
+  border-radius: 8px !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background {
+  border-color: var(--espresso-crema) !important;
+}
+
+.tabbrowser-tab .tab-background {
+  border-radius: 8px !important;
+  margin-block: 2px !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-background {
+  background-color: var(--espresso-surface) !important;
+  border: 1px solid var(--espresso-crema) !important;
+}
+
+.tabbrowser-tab:hover:not([selected="true"]) .tab-background {
+  background-color: rgba(78, 59, 50, 0.35) !important;
+}
+
+#sidebar-splitter {
+  border-color: var(--espresso-border) !important;
+  background-color: var(--espresso-bg) !important;
+}

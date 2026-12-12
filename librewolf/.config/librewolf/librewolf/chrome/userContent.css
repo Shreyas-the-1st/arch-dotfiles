@@ -1,0 +1,14 @@
+@-moz-document url("about:newtab"), url("about:home"), url("about:blank"), url("about:privatebrowsing") {
+  body, html {
+    background-color: #16110E !important;
+    color: #E6D8CC !important;
+    font-family: "JetBrains Mono", monospace !important;
+  }
+
+  .search-wrapper input,
+  .top-site-outer .tile {
+    background-color: #231A16 !important;
+    border: 1px solid #4E3B32 !important;
+    color: #E6D8CC !important;
+  }
+}
