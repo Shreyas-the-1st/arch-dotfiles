@@ -10,4 +10,4 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("kitty")
 end)
 
-hl.exec_once("sleep 0.3 && /home/shreyas/.local/bin/heimdall")
+hl.exec_cmd("sleep 0.3 && /home/shreyas/.local/bin/heimdall")
