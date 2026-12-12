@@ -20,7 +20,7 @@
        :spacing 12
     (button :class {muted == "true" ? "vol-badge muted" : "vol-badge"}
             :onclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle &"
-      (label :class "vol-kanji" :text "水"))
+      (label :class "vol-kanji" :text {muted == "true" ? "黙" : "水"}))
     (box :class "vol-slider-wrap"
          :hexpand true
          :valign "center"
