@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
-PACKAGES=(ytm-rs btop cava bragi fastfetch git gtk-3.0 gtk-4.0 hypr kitty mako mpd neovide nvim plasma qt5ct qt6ct rmpc starship walls waybar wofi zsh)
+PACKAGES=(heimdall ytm-rs btop cava bragi fastfetch git gtk-3.0 gtk-4.0 hypr kitty mako mpd neovide nvim plasma qt5ct qt6ct rmpc starship walls waybar wofi zsh)
 
 echo "==> Installing packages..."
 sudo pacman -S --needed --noconfirm stow hyprpolkitagent brightnessctl

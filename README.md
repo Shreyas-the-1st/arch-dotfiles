@@ -55,6 +55,8 @@ A warm, espresso-toned **Hyprland** desktop environment on Arch Linux.
 ```text
 arch-dotfiles/
 ├── bragi/                 # Bragi volume slider (.config/bragi/*.yuck, *.scss) & Rust daemon (.local/src)
+├── heimdall/              # Heimdall Hyprland C IPC configurator (.local/src/heimdall.c)
+├── ytm-rs/                # ytm-rs Espresso theme (.local/share/ytm-rs/theme.conf)
 ├── ytm-rs/                # ytm-rs Espresso theme (.local/share/ytm-rs/theme.conf)
 ├── cava/                  # audio visualizer
 ├── fastfetch/             # system info
