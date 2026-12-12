@@ -9,3 +9,4 @@ fi
 
 # Added by Antigravity CLI installer
 export PATH="/home/shreyas/.local/bin:$PATH"
+export HYPRLAND_CONFIG="$HOME/.config/heimdall/heimdall.lua"
