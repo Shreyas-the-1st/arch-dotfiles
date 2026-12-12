@@ -6,6 +6,7 @@ A warm, espresso-toned **Hyprland** desktop environment on Arch Linux.
 
 ![Arch](https://img.shields.io/badge/OS-Arch_Linux-1793d1?logo=arch-linux&logoColor=white)
 ![Hyprland](https://img.shields.io/badge/WM-Hyprland-58e1ff)
+![IPC](https://img.shields.io/badge/IPC-C11-a8b9cc?logo=c&logoColor=black)
 ![Config](https://img.shields.io/badge/Config-Lua-2c2d72?logo=lua&logoColor=white)
 ![Screensaver](https://img.shields.io/badge/Screensaver-Rust-dea584?logo=rust&logoColor=black)
 ![Theme](https://img.shields.io/badge/Theme-Espresso-6f4e37)
@@ -33,20 +34,20 @@ A warm, espresso-toned **Hyprland** desktop environment on Arch Linux.
 
 | Category | Tool |
 | --- | --- |
-| Window manager | [Hyprland](https://hyprland.org/) (`hyprland.lua` via `hyprlua` + `hyprland.conf`) |
-| Bar & widgets | Waybar, Bragi (Eww volume slider) |
+| Window manager & IPC | [Hyprland](https://hyprland.org/) (`heimdall` C11 IPC configurator + `heimdall.lua` / `hyprland.lua` via `hyprlua`) |
+| Bar & widgets | Waybar, Bragi (Eww volume/mute HUD with `水` / `黙` kanji states) |
 | Launcher | Wofi |
 | Notifications | Mako |
 | Screensaver | Custom zero-dependency Rust + Kitty ASCII screensaver (`arch-screensaver`) |
 | Lock / idle / wallpaper | `hyprlock`, `hypridle`, `hyprpaper` |
-| Terminal | Kitty (`78%` opacity in sessions, opaque `#16110E` for screensaver) |
-| Shell prompt | Starship |
+| Terminal | Kitty (`78%` opacity in sessions, opaque `#16110E` for screensaver, instant window close) |
+| Shell & prompt | Zsh (`.zprofile` session exports) + Starship |
 | Editor | Neovim (`lazy.nvim` + Mason LSPs), Neovide |
-| Browser | Zen Browser (custom `userChrome.css` + `user.js`) |
-| Music & TUI tools | `mpd`, `rmpc`, `cava`, `btop`, `fastfetch`, floating `nmtui` & `bluetui` |
-| Login manager | SDDM (`coffee-login` theme) |
-| Cursor & font | `Kami-v2-MatteGray-Premium-HD` (size `24`), `JetBrains Mono` Nerd Font |
-| GTK / Qt theming | `gtk-3.0`, `gtk-4.0`, `qt5ct`, `qt6ct`, `kdeglobals` |
+| Browser & memory | Zen Browser (`userChrome.css` + Fission process-capped `user.js`) + `4G` `zstd` `zram` swap |
+| Music & TUI tools | `ytm-rs` (Espresso theme), `mpd`, `rmpc`, `cava`, `btop`, `fastfetch`, floating `nmtui` & `bluetui` |
+| Login manager | SDDM (`coffee-login` theme) + `systemd` `environment.d` session loader |
+| Cursor & font | `Kami-v2-MatteGray-Premium-HD` (size `24` via `HYPRCURSOR` & `XCURSOR`), `JetBrains Mono` Nerd Font |
+| GTK / Qt theming | `gtk-3.0`, `gtk-4.0`, `plasma`, `qt5ct`, `qt6ct` |
 
 ---
 
@@ -54,33 +55,46 @@ A warm, espresso-toned **Hyprland** desktop environment on Arch Linux.
 
 ```text
 arch-dotfiles/
-├── bragi/                 # Bragi volume slider (.config/bragi/*.yuck, *.scss) & Rust daemon (.local/src)
-├── heimdall/              # Heimdall Hyprland C IPC configurator (.local/src/heimdall.c)
-├── ytm-rs/                # ytm-rs Espresso theme (.local/share/ytm-rs/theme.conf)
-├── ytm-rs/                # ytm-rs Espresso theme (.local/share/ytm-rs/theme.conf)
-├── cava/                  # audio visualizer
-├── fastfetch/             # system info
+├── bragi/                 # Bragi Eww volume/mute HUD (.config/bragi/*.yuck, *.scss) & Rust daemon (.local/src)
+├── btop/                  # System monitor theme & config
+├── cava/                  # Audio visualizer
+├── fastfetch/             # System info
+├── git/                   # Git configuration
 ├── gtk-3.0/               # GTK3 theme, cursor, settings, bookmarks
 ├── gtk-4.0/               # GTK4 theme, cursor, settings
-├── hypr/                  # Hyprland (hyprland.lua, hyprland.conf), hypridle, hyprlock, hyprpaper, coffee theme
-├── kitty/                 # terminal config + coffee colors
-├── mako/                  # notifications
-├── mpd/                   # music daemon
+├── heimdall/              # Heimdall C11 IPC configurator (.local/src/heimdall.c) & Lua loader (.config/heimdall)
+├── hypr/                  # Hyprland fallback loader (hyprland.lua), hypridle, hyprlock, hyprpaper, coffee theme
+├── kitty/                 # Terminal config + coffee colors
+├── mako/                  # Notifications
+├── mpd/                   # Music daemon
 ├── neovide/               # Neovim GUI
 ├── nvim/                  # Neovim config (lazy.nvim + Mason)
-├── qt5ct/ qt6ct/          # Qt theming
+├── plasma/ qt5ct/ qt6ct/  # Qt & KDE theming
 ├── rmpc/                  # TUI mpd client
 ├── screensaver/           # Rust ASCII screensaver source (.local/src) & banner (.config/screensaver)
 ├── sddm/                  # SDDM coffee-login theme
-├── starship/              # shell prompt
-├── waybar/                # status bar
-├── wofi/                  # app launcher style
-├── zen/                   # Zen browser chrome + user.js
-├── wallpapers/            # desktop wallpapers
-├── kdeglobals
-├── install.sh
+├── starship/              # Shell prompt
+├── walls/                 # Desktop wallpapers
+├── waybar/                # Status bar
+├── wofi/                  # App launcher style
+├── ytm-rs/                # ytm-rs Espresso theme (.local/share/ytm-rs/theme.conf)
+├── zen/                   # Zen Browser chrome + Fission-capped user.js
+├── zsh/                   # Zsh profile & environment exports
+├── install.sh             # GNU Stow deployment script
+├── pkglist-native.txt     # Official Arch repository package list
+├── pkglist-aur.txt        # AUR package list
 └── README.md
 ```
+
+---
+
+## ⚡ Heimdall C IPC & Synchronized Animations
+
+Hyprland is configured dynamically over `hyprlua`'s IPC socket using a compiled C11 binary (`~/.local/bin/heimdall`):
+
+- **Async SDDM startup:** `HYPRLAND_CONFIG` points to `~/.config/heimdall/heimdall.lua` (with `hypr/hyprland.lua` kept in sync as fallback), exported via `~/.config/environment.d/hyprland.conf` and `zsh/.zprofile`. Once Hyprland initializes, `hl.exec_cmd("sleep 0.3 && /home/shreyas/.local/bin/heimdall")` applies monitors, environment variables, rules, keybinds, and background daemons (`waybar`, `mako`, `hyprpaper`, `hypridle`, `bragi`).
+- **Lockstep window & border motion:** `border`, `windows`, `windowsIn`, `windowsOut`, `windowsMove`, `fadeIn`, `fadeOut`, and `fade` are synchronized to `speed = 3.2` (`320ms`) with the `easeOutQuint` curve (`popin 90%`) so window borders and client surfaces resize and fade together without borders leading ahead.
+- **Unified cursor enforcement:** `Kami-v2-MatteGray-Premium-HD` (`24px`) is exported across both `HYPRCURSOR_THEME` and `XCURSOR_THEME` in `environment.d` and reinforced at runtime via `hyprctl setcursor`.
 
 ---
 
@@ -100,7 +114,7 @@ arch-dotfiles/
 
 ## 🚀 Installation
 
-> ⚠️ **Back up your existing configs first.** The installer links or copies files into `~/.config` and may overwrite existing configurations.
+> ⚠️ **Back up your existing configs first.** `install.sh` uses GNU `stow` to symlink packages into `~` and `~/.config`.
 
 ### 1. Clone
 
@@ -113,61 +127,74 @@ cd ~/arch-dotfiles
 
 ```bash
 # Official repositories
-sudo pacman -S --needed hyprland hyprlock hypridle hyprpaper waybar wofi mako \
-    kitty neovim starship fastfetch btop mpd cava qt5ct qt6ct sddm \
-    rust ttf-jetbrains-mono-nerd networkmanager bluez-utils
+sudo pacman -S --needed - < pkglist-native.txt
 
 # AUR (via paru/yay)
-paru -S --needed rmpc neovide zen-browser-bin
+paru -S --needed - < pkglist-aur.txt
 ```
 
-### 3. Run the installer
+### 3. Deploy symlinks & compile native binaries
 
 ```bash
 chmod +x install.sh
 ./install.sh
-```
 
-### 4. Build the ASCII screensaver
+# Build Heimdall (Hyprland C IPC configurator)
+mkdir -p ~/.local/bin ~/.local/src
+gcc -std=c11 -O2 -Wall -Wextra -Werror ~/.local/src/heimdall.c -o ~/.local/bin/heimdall
 
-```bash
-mkdir -p ~/.local/bin ~/.local/src ~/.config/screensaver
-cp screensaver/.local/src/arch-screensaver.rs ~/.local/src/arch-screensaver.rs
-cp screensaver/.config/screensaver/arch.txt ~/.config/screensaver/arch.txt
+# Build ASCII screensaver
 rustc -O ~/.local/src/arch-screensaver.rs -o ~/.local/bin/arch-screensaver
 ```
 
-### 5. Manual steps
+### 4. Session environment & manual steps
 
-- **Cursor theme (`Kami-v2-MatteGray-Premium-HD`):** Extract the theme into `~/.local/share/icons/`, ensure `XCURSOR_THEME,Kami-v2-MatteGray-Premium-HD` and `XCURSOR_SIZE,24` are set in `hypr/hyprland.lua`, and apply via `gsettings set org.gnome.desktop.interface cursor-theme 'Kami-v2-MatteGray-Premium-HD'`.
+- **SDDM session environment (`~/.config/environment.d/hyprland.conf`):**
+  ```ini
+  HYPRLAND_CONFIG=/home/shreyas/.config/heimdall/heimdall.lua
+  XCURSOR_THEME=Kami-v2-MatteGray-Premium-HD
+  XCURSOR_SIZE=24
+  HYPRCURSOR_THEME=Kami-v2-MatteGray-Premium-HD
+  HYPRCURSOR_SIZE=24
+  PATH=/home/shreyas/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/bin
+  ```
+- **Cursor theme (`Kami-v2-MatteGray-Premium-HD`):** Extract into `~/.local/share/icons/` and run `gsettings set org.gnome.desktop.interface cursor-theme 'Kami-v2-MatteGray-Premium-HD'`.
 - **SDDM:** Copy `sddm/coffee-login` to `/usr/share/sddm/themes/` and set it as the active theme in `/etc/sddm.conf.d/`.
-- **Zen Browser:** Copy `zen/chrome` and `zen/user.js` into your Zen profile directory.
-- **mpd:** Point `music_directory` in `mpd/mpd.conf` to your music directory, then run `systemctl --user enable --now mpd`.
-- **Wallpapers:** Set your wallpaper path in `hypr/hyprpaper.conf`.
+- **Zen Browser:** Symlink or copy `zen/chrome` and `zen/user.js` (caps `dom.ipc.processCount.webIsolated` to reduce RAM usage) into your active Zen profile directory.
+- **Zram swap:** Enable `zram-generator` (`4G` `zstd`) for compressed in-memory swap.
+- **mpd & wallpapers:** Point `music_directory` in `mpd/mpd.conf` to your music library (`systemctl --user enable --now mpd`), and set your wallpaper path in `hypr/hyprpaper.conf`.
 
 ---
 
 ## ⌨️ Keybinds
 
-Full bindings are defined in `hypr/hyprland.lua`:
+Full bindings are defined in `heimdall/.local/src/heimdall.c` and `heimdall/.config/heimdall/heimdall.lua`:
 
 | Keys | Action |
 | --- | --- |
 | `SUPER + Enter` | Open Kitty terminal |
 | `SUPER + D` | Open Wofi launcher |
 | `SUPER + Q` | Close active window |
+| `SUPER + L` | Lock screen (`hyprlock`) |
+| `SUPER + E` | Open Nemo file manager |
+| `SUPER + Y` | Launch `ytm-rs` |
+| `SUPER + SHIFT + M` | Open `rmpc` in Kitty |
+| `SUPER + V` / `SUPER + F` | Toggle floating / fullscreen |
+| `Print` / `SUPER + SHIFT + P` | Area screenshot (`grim` + `slurp` + `swappy`) |
+| `XF86AudioMute` | Toggle mute & Bragi kanji HUD (`水` / `黙`) |
 
 ---
 
 ## 🎨 Customization
 
+- **Borders, animations, rules & binds:** Edit `heimdall/.local/src/heimdall.c`, recompile `~/.local/bin/heimdall`, and run `~/.local/bin/heimdall` to apply live.
 - **Colors:** Edit `hypr/coffee-theme.conf` and `kitty/coffee.conf`.
 - **Screensaver art & timers:** Edit `~/.config/screensaver/arch.txt` for the ASCII banner and `hypr/hypridle.conf` for the `240s` / `300s` / `360s` timeouts.
-- **Wallpaper:** Drop an image into `wallpapers/` and update `hypr/hyprpaper.conf`.
-- **Status bar:** Edit `waybar/config.jsonc` (modules/layout) and `waybar/style.css` (espresso styling).
+- **Wallpaper:** Drop an image into `walls/` and update `hypr/hyprpaper.conf`.
+- **Status bar & audio HUD:** Edit `waybar/config.jsonc` and `waybar/style.css` for Waybar, or `bragi/.config/bragi/bragi.yuck` for the `水` / `黙` mute glyphs.
 
 ---
 
 ## 📝 Notes
 
-- `hypr/` includes both `hyprland.lua` and `hyprland.conf`; **`hyprland.lua`** is the active configuration entry point.
+- `heimdall/.config/heimdall/heimdall.lua` is the primary Hyprland entry point via `HYPRLAND_CONFIG`, with `hypr/.config/hypr/hyprland.lua` kept identical as a fallback.
