@@ -118,6 +118,7 @@ int main(void) {
         "hl.env(\"HYPRCURSOR_SIZE\", \"24\")",
         "hl.env(\"XCURSOR_THEME\", \"Kami-v2-MatteGray-Premium-HD\")",
         "hl.env(\"HYPRCURSOR_THEME\", \"Kami-v2-MatteGray-Premium-HD\")",
+        "hl.exec_cmd(\"hyprctl setcursor Kami-v2-MatteGray-Premium-HD 24\")",
         "hl.env(\"SAL_USE_VCLPLUGIN\", \"gtk3\")",
         "hl.env(\"QT_QPA_PLATFORMTHEME\", \"qt5ct\")",
     };
