@@ -201,7 +201,7 @@ int main(void) {
         "hl.window_rule({ name = \"fix-xwayland-drags\", match = { class = \"^$\", title = \"^$\", xwayland = true, float = true, pin = false }, no_focus = true })",
         "hl.window_rule({ name = \"move-hyprland-run\", match = { class = \"hyprland-run\" }, move = \"20 monitor_h-120\", float = true })",
         "hl.window_rule({ name = \"translucent-nemo\", match = { class = \"nemo\" }, opacity = \"0.90 0.80\" })",
-        "hl.window_rule({ name = \"translucent-zen\", match = { class = \"zen\" }, opacity = \"0.78 0.70\" })",
+        "hl.window_rule({ name = \"translucent-librewolf\", match = { class = \"^([Ll]ibre[Ww]olf)$\" }, opacity = \"0.78 0.70\" })",
         "hl.window_rule({ name = \"translucent-vlc\", match = { class = \"vlc\" }, opacity = \"1.0 0.88\" })",
         "hl.window_rule({ name = \"arch-screensaver\", match = { class = \"^(arch-screensaver)$\" }, fullscreen = true, border_size = 0, no_shadow = true, no_anim = true, opaque = true })",
         "for _, ns in ipairs({ \"waybar\", \"wofi\", \"notifications\", \"gtk-layer-shell\" }) do hl.layer_rule({ name = \"blur-\" .. ns, match = { namespace = \"^(\" .. ns .. \")$\" }, blur = true }) end",
