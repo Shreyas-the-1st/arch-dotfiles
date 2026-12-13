@@ -204,6 +204,7 @@ int main(void) {
         "hl.window_rule({ name = \"translucent-librewolf\", match = { class = \"^([Ll]ibre[Ww]olf)$\" }, opacity = \"0.78 0.70\" })",
         "hl.window_rule({ name = \"translucent-vlc\", match = { class = \"vlc\" }, opacity = \"1.0 0.88\" })",
         "hl.window_rule({ name = \"arch-screensaver\", match = { class = \"^(arch-screensaver)$\" }, fullscreen = true, border_size = 0, no_shadow = true, no_anim = true, opaque = true })",
+        "hl.window_rule({ name = \"inhibit-idle-fullscreen\", match = { class = \"^([Ll]ibre[Ww]olf|firefox|mpv|vlc)$\" }, idle_inhibit = \"fullscreen\" })",
         "for _, ns in ipairs({ \"waybar\", \"wofi\", \"notifications\", \"gtk-layer-shell\" }) do hl.layer_rule({ name = \"blur-\" .. ns, match = { namespace = \"^(\" .. ns .. \")$\" }, blur = true }) end",
         "hl.on(\"hyprland.start\", function() hl.exec_cmd(\"waybar\") hl.exec_cmd(\"mako\") hl.exec_cmd(\"hyprpaper\") hl.exec_cmd(\"hypridle\") hl.exec_cmd(\"$HOME/.local/bin/bragi\") hl.exec_cmd(\"kitty\") end)",
     };
