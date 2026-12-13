@@ -126,7 +126,7 @@ int main(void) {
     static const char *const look_and_feel[] = {
         "hl.config({ general = { gaps_in = 6, gaps_out = 12, border_size = 2, col = { active_border = { colors = {\"rgba(9c7a63ee)\", \"rgba(b3927bee)\", \"rgba(6f5241ee)\"}, angle = 45 }, inactive_border = \"rgba(3a2c25aa)\" }, resize_on_border = false, allow_tearing = false, layout = \"dwindle\" } })",
         "hl.config({ decoration = { rounding = 10, rounding_power = 2, active_opacity = 1.0, inactive_opacity = 1.0, shadow = { enabled = true, range = 12, render_power = 3, color = 0xee16110e }, blur = { enabled = true, size = 6, passes = 2, vibrancy = 0.18 } } })",
-        "hl.config({ animations = { enabled = true }, dwindle = { preserve_split = true }, master = { new_status = \"master\" }, scrolling = {}, misc = { force_default_wallpaper = -1, disable_hyprland_logo = false }, layers = {} })",
+        "hl.config({ animations = { enabled = true }, dwindle = { preserve_split = true }, master = { new_status = \"master\" }, scrolling = {}, misc = { force_default_wallpaper = -1, disable_hyprland_logo = false, allow_session_lock_restore = true }, layers = {} })",
         "hl.config({ input = { kb_layout = \"us\", kb_variant = \"\", kb_model = \"\", kb_options = \"\", kb_rules = \"\", follow_mouse = 1, sensitivity = 0, touchpad = { natural_scroll = false } } })",
         "hl.gesture({ fingers = 3, direction = \"horizontal\", action = \"workspace\" })",
         "hl.device({ name = \"epic-mouse-v1\", sensitivity = -0.5 })",
