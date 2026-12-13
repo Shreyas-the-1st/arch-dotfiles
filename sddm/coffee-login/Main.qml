@@ -1,4 +1,5 @@
 import QtQuick 2.15
+import QtQuick.Effects
 import SddmComponents 2.0
 
 Rectangle {
@@ -17,8 +18,23 @@ Rectangle {
         function onLoginFailed() {
             root.authFailed = true
             passwordInput.text = ""
-            passwordInput.focus = true
+            passwordInput.forceActiveFocus()
         }
+    }
+
+    Connections {
+        target: sessionModel
+        function onRowsInserted() {
+            if (sessionModel.lastIndex >= 0) root.sessionIndex = sessionModel.lastIndex
+        }
+        function onModelReset() {
+            if (sessionModel.lastIndex >= 0) root.sessionIndex = sessionModel.lastIndex
+        }
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        onClicked: passwordInput.forceActiveFocus()
     }
 
     Item {
@@ -26,13 +42,34 @@ Rectangle {
         anchors.fill: parent
         opacity: 0
 
-        Component.onCompleted: opacity = 1
+        Component.onCompleted: {
+            opacity = 1
+            if (sessionModel.lastIndex >= 0) root.sessionIndex = sessionModel.lastIndex
+            passwordInput.forceActiveFocus()
+        }
 
         Behavior on opacity {
             NumberAnimation {
                 duration: 220
                 easing.type: Easing.OutCubic
             }
+        }
+
+        Image {
+            id: bgWallpaper
+            anchors.fill: parent
+            source: "background.png"
+            fillMode: Image.PreserveAspectCrop
+            smooth: true
+            visible: false
+        }
+
+        MultiEffect {
+            anchors.fill: bgWallpaper
+            source: bgWallpaper
+            blurEnabled: true
+            blurMax: 32
+            blur: 0.65
         }
 
         Image {
@@ -162,7 +199,7 @@ Rectangle {
                 font.capitalization: Font.AllUppercase
                 selectByMouse: true
                 KeyNavigation.tab: passwordInput
-                Keys.onReturnPressed: passwordInput.focus = true
+                Keys.onReturnPressed: passwordInput.forceActiveFocus()
 
                 cursorDelegate: Rectangle {
                     width: 2.2
