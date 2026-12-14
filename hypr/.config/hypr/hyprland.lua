@@ -55,6 +55,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("hyprpaper")
   hl.exec_cmd("hypridle")
   hl.exec_cmd("$HOME/.local/bin/bragi")
+  hl.exec_cmd("sleep 0.3 && $HOME/.local/bin/heimdall")
   hl.exec_cmd(terminal)
 end)
 
@@ -427,3 +428,5 @@ hl.window_rule({
 
 
 
+
+hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("hyprlock -c ~/.config/hypr/hyprlock-standby.conf"))
