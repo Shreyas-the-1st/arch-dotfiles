@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Sága
+Comment=Privacy-focused, keyboard-driven Rust YouTube & media client
+Exec=saga
+Icon=/home/shreyas/.local/share/applications/opentubex-rs.png
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;
